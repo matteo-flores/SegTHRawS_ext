@@ -360,7 +360,11 @@ def model_train_test(
 
     # Create the inference model by adding an additional sigmoid layer
     trained_model = SegTHRawSTrainModel.load_from_checkpoint(
-        checkpoint_path=model_checkpoint_path, model=model, loss_fn=loss
+        checkpoint_path=model_checkpoint_path,
+        model=model,
+        loss_fn=loss,
+        model_folder_path=model_main_path,
+        logger=logger,
     )
     new_model = SegTHRawSModel(model=trained_model, activation=activation)
 
@@ -634,7 +638,11 @@ def model_testing(
 
     # Create a new model by adding an additional sigmoid layer
     trained_model = SegTHRawSTrainModel.load_from_checkpoint(
-        checkpoint_path=model_checkpoint_path, model=model, loss_fn=loss
+        checkpoint_path=model_checkpoint_path,
+        model=model,
+        loss_fn=loss,
+        model_folder_path=model_main_path,
+        logger=logger,
     )
     new_model = SegTHRawSModel(model=trained_model, activation=activation)
 
@@ -902,6 +910,8 @@ def model_re_train_test(
         model=model,
         loss_fn=loss,
         last_saved_epoch=last_epoch_saved,
+        model_folder_path=model_main_path,
+        logger=logger,
     )
 
     model_checkpoint_path = retrain_fn(
@@ -964,7 +974,11 @@ def model_re_train_test(
 
     # Create the inference model by adding an additional sigmoid layer
     trained_model = SegTHRawSTrainModel.load_from_checkpoint(
-        checkpoint_path=model_checkpoint_path, model=model, loss_fn=loss
+        checkpoint_path=model_checkpoint_path,
+        model=model,
+        loss_fn=loss,
+        model_folder_path=model_main_path,
+        logger=logger,
     )
     new_model = SegTHRawSModel(model=trained_model, activation=activation)
 

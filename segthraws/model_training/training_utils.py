@@ -386,7 +386,7 @@ class SegTHRawSTrainModel(pl.LightningModule):
     ):
 
         super().__init__()
-        self.save_hyperparameters(ignore=["model", "loss_fn"])
+        self.save_hyperparameters(ignore=["model", "loss_fn", "logger"])
 
         self.model = model
 

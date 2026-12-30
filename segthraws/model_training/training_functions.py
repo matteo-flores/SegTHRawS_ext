@@ -449,6 +449,7 @@ def test_fn(
         loss_fn=loss,
         save_imgs=save_imgs,
         model_folder_path=model_main_path,
+        logger=logger,
     )
     trained_model.eval()
 
@@ -550,7 +551,11 @@ def predict_fn(
         accelerator = "auto"
 
     trained_model = SegTHRawSTrainModel.load_from_checkpoint(
-        checkpoint_path=checkpoint_path, model=model, loss_fn=loss
+        checkpoint_path=checkpoint_path,
+        model=model,
+        loss_fn=loss,
+        model_folder_path=os.path.dirname(checkpoint_path),
+        logger=logger,
     )
     trained_model.eval()
 
