@@ -77,6 +77,7 @@ def convert_model_to_onnx(
         x,  # model input (or a tuple for multiple inputs)
         # where to save the model (can be a file or file-like object)
         onnx_model_path,
+        dynamo=False,
         export_params=True,  # store the trained parameter weights inside the model file
         # the ONNX version to export the model. 16 not supported by Myriad X.
         opset_version=opset_version,
