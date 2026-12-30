@@ -366,6 +366,7 @@ def retrain_fn(
 
 
 def test_fn(
+    model_main_path: str,
     checkpoint_path: str,
     model: pl.LightningModule,
     loss: _Loss,
@@ -384,6 +385,9 @@ def test_fn(
 
     Attributes
     ----------
+
+    model_main_path : str
+        Path to the main model folder
 
     checkpoint_path : str
         Path to the checkpoint of the model to be tested
@@ -440,7 +444,11 @@ def test_fn(
         accelerator = "auto"
 
     trained_model = SegTHRawSTrainModel.load_from_checkpoint(
-        checkpoint_path=checkpoint_path, model=model, loss_fn=loss, save_imgs=save_imgs
+        checkpoint_path=checkpoint_path,
+        model=model,
+        loss_fn=loss,
+        save_imgs=save_imgs,
+        model_folder_path=model_main_path,
     )
     trained_model.eval()
 
