@@ -10,10 +10,10 @@ MAIN_DIR=$(dirname "$DIR")
 
 source ${MAIN_DIR}/segthraws_env/bin/activate
 
-seeds=("0" "1" "2" "42" "73")
+seeds=("0")
 
 #models_list=("unet_smp" "unet++_smp" "deeplabv3plus_smp")
-models_list=("mod_unet" "mod_resunet" "mod_unet3+" "mod_attention_unet")
+models_list=("mod_resunet")
 # encoders_list=("mobilenet_v2" "mobileone_s2" "efficientnet-b0")
 # encoder_weights="imagenet"
 lr_list=(0.0003)
@@ -23,7 +23,8 @@ loss_list=("focal_loss_smp")
 min_epochs=400
 max_epochs=550
 gamma_list=(2)
-alpha_list=(0.375)
+# alpha and n_filters follow the paper; the epoch range follows the authors' public script.
+alpha_list=(0.5)
 precision="16-mixed" #16-mixed is accepted in pytorch-lightning 2.2.1
 # n_runs_per_seed=3
 
@@ -32,7 +33,7 @@ weakly="_weakly"
 lr_scheduler="_lr_scheduler"
 # lr_finder=1
 
-n_filters_list=(32)
+n_filters_list=(8)
 
 if [ -z ${n_runs_per_seed+x} ]; then n_runs_per_seed=1; fi
 
